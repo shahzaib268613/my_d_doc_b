@@ -13,6 +13,7 @@ export const adminProfiles = pgTable(
     email: text('email').notNull(),
     phone: text('phone').notNull(),
     contactEmail: text('contact_email').notNull(),
+    avatarUrl: text('avatar_url'),
     role: text('role').notNull().default('Admin'),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' })
       .notNull()
