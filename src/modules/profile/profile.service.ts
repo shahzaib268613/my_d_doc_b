@@ -14,6 +14,7 @@ const DEFAULT_PROFILE = {
   email: 'hello@mydiabetesdoc.com',
   phone: '914-650-2806',
   contactEmail: 'contact@mydiabetesdoc.com',
+  avatarUrl: null,
   role: 'Admin',
 } as const
 
@@ -27,6 +28,7 @@ export class ProfileService {
       email: row.email,
       phone: row.phone,
       contactEmail: row.contactEmail,
+      avatarUrl: row.avatarUrl ?? null,
       role: row.role,
       updatedAt:
         row.updatedAt instanceof Date
@@ -53,10 +55,17 @@ export class ProfileService {
   }
 
   async updateProfile(input: UpdateProfileInput): Promise<AdminProfileResponse> {
-    await this.getProfile()
+    const existing = await this.getProfile()
 
     try {
-      const updated = await this.repo.updateDefault(input)
+      const updated = await this.repo.updateDefault({
+        fullName: input.fullName,
+        email: input.email,
+        phone: input.phone,
+        contactEmail: input.contactEmail,
+        avatarUrl:
+          input.avatarUrl !== undefined ? input.avatarUrl : existing.avatarUrl,
+      })
       if (!updated) {
         throw new InternalServerErrorException('Unable to update admin profile')
       }

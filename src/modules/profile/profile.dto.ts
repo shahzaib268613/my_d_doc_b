@@ -18,6 +18,19 @@ const emailField = z
   .regex(EMAIL_PATTERN, 'Enter a valid email address')
   .transform((value) => value.toLowerCase())
 
+const avatarUrlSchema = z
+  .union([
+    z.string().trim().url(),
+    z
+      .string()
+      .trim()
+      .regex(/^data:image\/[a-zA-Z0-9.+-]+;base64,/),
+    z.literal(''),
+    z.null(),
+  ])
+  .optional()
+  .transform((value) => (value === '' || value === undefined ? null : value))
+
 export const updateProfileSchema = z.object({
   fullName: z
     .string()
@@ -37,6 +50,7 @@ export const updateProfileSchema = z.object({
       return digits >= 10 && digits <= 15
     }, 'Enter a valid phone number'),
   contactEmail: emailField,
+  avatarUrl: avatarUrlSchema,
 })
 
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>
@@ -46,6 +60,7 @@ export type AdminProfileResponse = {
   email: string
   phone: string
   contactEmail: string
+  avatarUrl: string | null
   role: string
   updatedAt: string
 }

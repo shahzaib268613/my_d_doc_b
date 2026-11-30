@@ -29,7 +29,10 @@ export class ProfileRepository {
   }
 
   async updateDefault(
-    values: Pick<AdminProfile, 'fullName' | 'email' | 'phone' | 'contactEmail'>,
+    values: Pick<
+      AdminProfile,
+      'fullName' | 'email' | 'phone' | 'contactEmail' | 'avatarUrl'
+    >,
   ): Promise<AdminProfile | null> {
     const [row] = await this.db
       .update(adminProfiles)
@@ -38,6 +41,7 @@ export class ProfileRepository {
         email: values.email,
         phone: values.phone,
         contactEmail: values.contactEmail,
+        avatarUrl: values.avatarUrl,
       })
       .where(eq(adminProfiles.slot, ADMIN_PROFILE_SLOT))
       .returning()
